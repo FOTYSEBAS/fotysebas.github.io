@@ -1,0 +1,1 @@
+var e=`https://github.com/FOTYSEBAS/liminal-craft`,{BASE_URL:t,DEV:n,MODE:r}={BASE_URL:`./`,DEV:!1,MODE:`pages`},i=r===`pages`,a=n||i,o=a?t:`https://liminal-craft.vercel.app`,s=a?t:`/juego`,c=a?`${t}editor`:null;export{e as a,s as i,o as n,i as r,c as t};

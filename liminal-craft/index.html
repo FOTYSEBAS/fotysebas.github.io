@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="es-CO" style="--background: #050504; --surface: #0b0b0a; --raised: #11110f; --line: #21201d; --text: #dedbd2; --muted: #928e85; --accent: #c8c1af; --alert: #3a372f; --scanlines: 0; --grain: 0; --vignette: 0; --flicker: 0; --alert-gap: transparent; --art-height: 128; --bar: 4px; --border: 1px; --columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.15fr); --control: 50px; --font-numbers: ui-monospace; --font-scale: 0.95; --font-text: Tahoma; --levels-per-row: 2; --page-width: 1320px; --photo-filter: none; --photo-tint: 0; --radius: 6px; --resources-position: sticky; --spacing: 1; --title-align: center; --title-case: uppercase; --title-size: 1.55; --title-spacing: 0.08em; --wallpaper-opacity: 0.4; --wide-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr)" data-animations="true" data-buttons="solid" data-tint="0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#050504" />
+    <meta name="description" content="Juego incremental de expediciones y comercio en los Backrooms." />
+    <title>Liminal Craft</title>
+    <link rel="icon" href="./assets/CC9q58qb.svg" />
+    <style id="styles">.level[data-entry=level0] .art{width:441px!important;max-width:100%!important;height:272px!important}.level[data-entry=level0] [data-role=sector]{display:none!important}</style>
+    <script type="module" crossorigin src="./assets/index-CyTPlbAK.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/preload-helper-CgSz_m6Q.js">
+    <link rel="stylesheet" crossorigin href="./assets/Ci9o_0lQ.css">
+  </head>
+  <body>
+    <div id="wallpaper" class="wallpaper"></div>
+    <div class="sheet">
+      <header class="brand">
+        <span id="logo" class="icon"></span>
+        <h1 class="title">Liminal Craft</h1>
+        <p id="save-error" role="status"></p>
+      </header>
+
+      <section class="topbar" aria-label="Recursos">
+        <dl id="resources" class="resources"></dl>
+
+        <section id="offline" class="offline" role="status" hidden>
+          <div class="offline-report">
+            <h2 id="offline-title"></h2>
+            <p id="offline-limit"></p>
+            <span class="track" aria-hidden="true"><span id="offline-fill" class="fill"></span></span>
+            <p id="offline-gains"></p>
+          </div>
+          <button id="offline-close" type="button">Seguir</button>
+        </section>
+      </section>
+
+      <main class="board">
+        <section class="expeditions" data-entry="expeditions" aria-labelledby="expeditions-title">
+          <div class="section-head">
+            <h2 id="expeditions-title">Expediciones</h2>
+            <p>
+              <span id="queue" class="queue"></span>
+              <span id="active-trips"></span>
+              <span class="screen-reader">activas</span>
+            </p>
+          </div>
+          <div id="levels" class="levels"></div>
+          <ol id="trips" class="trips" aria-label="Expediciones activas"></ol>
+        </section>
+
+        <section class="machines" data-entry="machines" aria-labelledby="machines-title">
+          <div class="section-head">
+            <h2 id="machines-title">Máquinas</h2>
+          </div>
+          <div id="machines" class="stack"></div>
+        </section>
+
+        <section id="upgrades-section" class="upgrades" data-entry="upgrades" aria-labelledby="upgrades-title">
+          <div class="section-head">
+            <h2 id="upgrades-title">Mejoras</h2>
+          </div>
+          <div id="upgrades" class="stack"></div>
+        </section>
+      </main>
+
+      <footer class="foot">
+        <button id="reset" type="button" data-entry="reset">Reiniciar partida</button>
+        <button id="palette" type="button" data-entry="palette"></button>
+        <button id="sound" type="button" data-entry="sound"></button>
+        <a id="customize" href="https://liminal-craft-editor.vercel.app" target="_blank" rel="noopener" data-entry="customize">Personalizar</a>
+        <nav id="links" class="links" data-entry="links"></nav>
+        <p data-entry="credits"></p>
+        <p data-entry="version">v0.9.0</p>
+      </footer>
+    </div>
+
+    <dialog id="reset-dialog" aria-labelledby="reset-title" aria-describedby="reset-text">
+      <h2 id="reset-title">¿Reiniciar la partida?</h2>
+      <p id="reset-text">Se borran los recursos y las mejoras guardados en este navegador. No se puede deshacer.</p>
+      <div class="choices">
+        <button id="reset-cancel" type="button">Cancelar</button>
+        <button id="reset-confirm" class="primary" type="button">Reiniciar</button>
+      </div>
+    </dialog>
+
+    <template id="resource-template">
+      <div class="resource">
+        <dt>
+          <span class="narrow" data-role="short-name"></span>
+          <span class="wide" data-role="name"></span>
+          <span class="icon" data-role="icon"></span>
+        </dt>
+        <dd data-role="amount"></dd>
+      </div>
+    </template>
+
+    <template id="level-template">
+      <article class="level">
+        <figure class="plate">
+          <div class="art" data-role="art"></div>
+          <figcaption><span data-role="sector"></span> <span data-role="short-name"></span></figcaption>
+        </figure>
+        <div class="level-head">
+          <h3 data-role="name"></h3>
+          <p class="description" data-role="description"></p>
+        </div>
+        <dl class="specs" data-role="specs">
+          <div data-entry="amount">
+            <dt data-role="resource"></dt>
+            <dd data-role="reward"></dd>
+          </div>
+          <div data-entry="time">
+            <dt>Tiempo</dt>
+            <dd data-role="duration"></dd>
+          </div>
+          <div data-entry="risk">
+            <dt>Riesgo</dt>
+            <dd data-role="risk"></dd>
+          </div>
+          <div data-entry="last" data-role="outcome">
+            <dt data-role="outcome-label"></dt>
+            <dd data-role="outcome-amount"></dd>
+          </div>
+        </dl>
+        <button class="primary send" type="button" data-role="send">
+          <span class="alert-fill" data-role="fill"></span>
+          <span class="send-label" data-role="label"></span>
+        </button>
+      </article>
+    </template>
+
+    <template id="trip-template">
+      <li class="trip">
+        <span data-role="name"></span>
+        <span class="track" aria-hidden="true"><span class="fill" data-role="fill"></span></span>
+        <span class="trip-time" data-role="time"></span>
+      </li>
+    </template>
+
+    <template id="machine-template">
+      <article class="machine">
+        <div class="plate art" data-role="art"></div>
+        <div class="machine-head">
+          <h3 data-role="name"></h3>
+          <p data-role="status"></p>
+        </div>
+        <button type="button" data-role="toggle"></button>
+        <p class="description" data-role="description"></p>
+        <p class="conversion">
+          <span data-role="input"></span>
+          <span data-role="output"></span>
+          <span class="track" aria-hidden="true"><span class="fill" data-role="fill"></span></span>
+        </p>
+        <div class="sale" role="group" data-role="sale">
+          <p class="sale-info">
+            <span data-role="stock"></span>
+            <span class="unit-value">
+              <span data-role="unit-value"></span>
+              <span class="icon" role="img" data-role="currency"></span>
+              por unidad
+            </span>
+          </p>
+          <div class="choices" data-role="options"></div>
+        </div>
+      </article>
+    </template>
+
+    <template id="sell-template">
+      <button class="sell" type="button" aria-disabled="true">
+        <span data-role="percent"></span>
+        <span class="price">
+          <span data-role="gain"></span>
+          <span class="icon" role="img" data-role="currency"></span>
+        </span>
+      </button>
+    </template>
+
+    <template id="upgrade-template">
+      <button class="upgrade" type="button" aria-disabled="true">
+        <span class="icon" data-role="icon"></span>
+        <span class="upgrade-text">
+          <span class="upgrade-name">
+            <span data-role="name"></span>
+            <span class="upgrade-level" data-role="level"></span>
+          </span>
+          <span class="upgrade-effect" data-role="effect"></span>
+        </span>
+        <span class="price">
+          <span data-role="price"></span>
+          <span class="icon" role="img" data-role="currency"></span>
+        </span>
+      </button>
+    </template>
+
+    <template id="effect-template">
+      <div class="effect" aria-hidden="true"></div>
+    </template>
+
+    <template id="extra-template">
+      <a class="extra" target="_blank" rel="noopener">
+        <span class="extra-art" data-role="art"></span>
+        <span data-role="text"></span>
+      </a>
+    </template>
+
+    <template id="link-template">
+      <a target="_blank" rel="noopener"></a>
+    </template>
+
+    <template id="failure-template">
+      <section class="failure" role="alert">
+        <div class="section-head">
+          <h2>No se puede iniciar la partida</h2>
+        </div>
+        <ul data-role="messages"></ul>
+        <p>Corrige el archivo y la página se recarga sola. La partida guardada no se ha tocado.</p>
+      </section>
+    </template>
+
+    <template id="message-template">
+      <li></li>
+    </template>
+  </body>
+</html>

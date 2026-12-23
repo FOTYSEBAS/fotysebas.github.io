@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#101010" />
+    <meta name="robots" content="noindex" />
+    <title>Editor de Liminal Craft</title>
+    <link rel="icon" href="./assets/CC9q58qb.svg" />
+    <script type="module" crossorigin src="./assets/editor-DDb_zHuI.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/preload-helper-CgSz_m6Q.js">
+    <link rel="stylesheet" crossorigin href="./assets/Ddmn7ceB.css">
+  </head>
+  <body class="is-watching">
+    <header class="bar">
+      <div class="bar-title">
+        <h1>Editor de Liminal Craft</h1>
+        <p id="status" role="status"></p>
+      </div>
+      <div class="bar-actions">
+        <a id="open-game" class="button" target="_blank" rel="noopener">Abrir el juego</a>
+        <button id="undo" class="tool" type="button" title="Deshacer (Ctrl+Z)" aria-label="Deshacer" disabled>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5 2.5 6 6 9.5M2.5 6h7a4 4 0 0 1 0 8H6" /></svg>
+        </button>
+        <button id="redo" class="tool" type="button" title="Rehacer (Ctrl+Y)" aria-label="Rehacer" disabled>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 2.5 13.5 6 10 9.5M13.5 6h-7a4 4 0 0 0 0 8H10" /></svg>
+        </button>
+        <button id="view" class="view" type="button">Opciones</button>
+        <button id="publish" class="primary" type="button" disabled>Publicar</button>
+      </div>
+    </header>
+
+    <main id="panel" class="panel">
+      <nav id="tabs" class="tabs" aria-label="Qué quieres cambiar"></nav>
+      <input id="search" class="search" type="search" placeholder="Buscar: color, precio, riesgo…" aria-label="Buscar una opción" />
+      <p id="nothing" class="nothing" hidden>Nada con ese nombre</p>
+      <section id="format" class="form format" aria-label="Lo que has elegido" hidden></section>
+      <div id="forms"></div>
+      <footer id="connection" class="connection" hidden>
+        <p id="connection-state"></p>
+        <button id="disconnect" type="button" hidden>Desconectar</button>
+      </footer>
+    </main>
+
+    <section class="preview" aria-label="Vista previa">
+      <div class="preview-bar">
+        <button id="play" class="play" type="button" aria-pressed="false">Jugar</button>
+        <select id="scene" class="scene" aria-label="Qué se ve">
+          <option value="all">Todo desbloqueado</option>
+          <option value="start">Partida nueva</option>
+          <option value="offline">Aviso al volver</option>
+          <option value="reset">Ventana de reinicio</option>
+        </select>
+        <div class="sizes" role="group" aria-label="Tamaño de la vista previa">
+          <button type="button" data-size="auto">Ajustada</button>
+          <button type="button" data-size="phone">Celular</button>
+          <button type="button" data-size="desktop">PC</button>
+        </div>
+      </div>
+      <div id="ribbon" class="ribbon" role="toolbar" aria-label="Formato"></div>
+      <div id="stage" class="stage">
+        <div id="outline" class="mark" hidden></div>
+        <div id="frame" class="mark frame" hidden>
+          <span id="frame-name" class="tag"></span>
+          <span class="grip" data-grip="move"></span>
+          <span class="grip" data-grip="width"></span>
+          <span class="grip" data-grip="height"></span>
+          <span class="grip" data-grip="corner"></span>
+        </div>
+        <textarea id="typing" class="typing" aria-label="Texto" spellcheck="false" hidden></textarea>
+      </div>
+    </section>
+
+    <dialog id="connect-dialog" aria-labelledby="connect-title">
+      <form id="connect-form">
+        <h2 id="connect-title">Conectar con tu juego</h2>
+        <p>Se hace una vez en cada navegador. Después, Publicar actualiza tu web sin copiar nada.</p>
+        <ol class="steps">
+          <li>
+            <p>1. Crea una clave en GitHub: en <b>Repository access</b> elige <b>Only select repositories</b> y marca <b id="connect-repository"></b>. Lo demás ya va puesto; baja y pulsa <b>Generate token</b>.</p>
+            <a id="connect-create" class="button" target="_blank" rel="noopener">Crear la clave en GitHub</a>
+          </li>
+          <li>
+            <label for="connect-key">2. Cópiala y pégala aquí</label>
+            <input id="connect-key" type="password" autocomplete="off" placeholder="github_pat_…" required />
+            <p class="hint">Se guarda solo en este navegador y solo se envía a GitHub.</p>
+          </li>
+        </ol>
+        <p id="connect-note" class="note" role="status"></p>
+        <div class="actions">
+          <button id="connect-close" type="button">Cerrar</button>
+          <button id="connect-send" class="primary" type="submit">Conectar</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="publish-dialog" aria-labelledby="publish-title">
+      <h2 id="publish-title">Publicar los cambios</h2>
+      <ul id="publish-files" class="publish-files"></ul>
+      <p id="publish-note" class="note" role="status"></p>
+      <div class="actions">
+        <button id="publish-close" type="button">Cerrar</button>
+        <a id="publish-link" class="button primary" target="_blank" rel="noopener" hidden></a>
+        <button id="publish-send" class="primary" type="button">Publicar en tu web</button>
+      </div>
+    </dialog>
+
+    <template id="publish-template">
+      <li>
+        <details>
+          <summary><span data-role="name"></span><small data-role="count"></small></summary>
+          <ul data-role="changes"></ul>
+        </details>
+        <div class="actions">
+          <button type="button" data-role="discard">Descartar</button>
+        </div>
+      </li>
+    </template>
+  </body>
+</html>
