@@ -1,4 +1,4 @@
-import{i as e,l as t,n,o as r,v as i}from"./look-Cn8R9LiK.js";import{t as a}from"./format-C-vn8OLe.js";var{game:o,texts:s,theme:c}=e,l=(e,t=``)=>Object.entries(e).flatMap(([e,n])=>typeof n==`object`&&n?l(n,`${t}${e}.`):[[`${t}${e}`,String(n??``)]]),u=e=>e.replace(/[&<"]/g,e=>`&#${e.charCodeAt(0)};`),d=()=>{let e=c.favicon?.file??`data:,`;return e.startsWith(`data:`)?e:encodeURI(`/src/art/${e}`)},f=new DOMParser().parseFromString((f=>{let p=t(c.palette),m=Object.entries(n(e,p,r)),h=new Date().toISOString().slice(0,10),g=new Map([...l({game:o,texts:s,theme:c}),[`favicon`,d()],[`style`,m.map(([e,t])=>`${e}: ${t}`).join(`; `)],[`themeColor`,p.colors.background],[`titleClass`,c.showTitle?`title`:`screen-reader`],[`version`,a(s.version??``,{version:o.version,date:h})]]),_=i(c.styles,r,!1);return f.replace(/%([\w.]+)%/g,(e,t)=>t===`styles`?_:u(g.get(t)??``))})(`<!doctype html>
+import{i as e,l as t,n,o as r,v as i}from"./look-Dmr8tLxJ.js";import{t as a}from"./format-t50osEaW.js";var{game:o,texts:s,theme:c}=e,l=(e,t=``)=>Object.entries(e).flatMap(([e,n])=>typeof n==`object`&&n?l(n,`${t}${e}.`):[[`${t}${e}`,String(n??``)]]),u=e=>e.replace(/[&<"]/g,e=>`&#${e.charCodeAt(0)};`),d=()=>{let e=c.favicon?.file??`data:,`;return e.startsWith(`data:`)?e:encodeURI(`/src/art/${e}`)},f=new DOMParser().parseFromString((f=>{let p=t(c.palette),m=Object.entries(n(e,p,r)),h=new Date().toISOString().slice(0,10),g=new Map([...l({game:o,texts:s,theme:c}),[`favicon`,d()],[`style`,m.map(([e,t])=>`${e}: ${t}`).join(`; `)],[`themeColor`,p.colors.background],[`titleClass`,c.showTitle?`title`:`screen-reader`],[`version`,a(s.version??``,{version:o.version,date:h})]]),_=i(c.styles,r,!1);return f.replace(/%([\w.]+)%/g,(e,t)=>t===`styles`?_:u(g.get(t)??``))})(`<!doctype html>
 <html lang="%texts.language%" style="%style%" data-animations="%theme.animations%" data-buttons="%theme.buttons%" data-tint="%theme.photo.tint%">
   <head>
     <meta charset="UTF-8" />
@@ -61,6 +61,11 @@ import{i as e,l as t,n,o as r,v as i}from"./look-Cn8R9LiK.js";import{t as a}from
         <section id="upgrades-section" class="upgrades" data-entry="upgrades" aria-labelledby="upgrades-title">
           <div class="section-head">
             <h2 id="upgrades-title">%texts.upgrades.title%</h2>
+            <div class="buy-modes" role="group" aria-label="Cuánto comprar">
+              <button type="button" data-buy="1" aria-pressed="true">×1</button>
+              <button type="button" data-buy="10" aria-pressed="false">×10</button>
+              <button type="button" data-buy="max" aria-pressed="false">%texts.upgrades.maximum%</button>
+            </div>
           </div>
           <div id="upgrades" class="stack"></div>
           <div id="achievements" class="achievements" hidden>

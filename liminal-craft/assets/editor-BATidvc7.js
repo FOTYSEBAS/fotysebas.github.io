@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./editor-DtQ6RlHC.js","./preload-helper-CgSz_m6Q.js","./look-Dmr8tLxJ.js","./texts-DEVYGT3e.js","./storage-BYhW21Wi.js"])))=>i.map(i=>d[i]);
+import{i as e,t}from"./preload-helper-CgSz_m6Q.js";t(()=>import(`./editor-DtQ6RlHC.js`),__vite__mapDeps([0,1,2,3,4]),import.meta.url).catch(t=>{e(`#status`).textContent=t instanceof Error?t.message:String(t)});
