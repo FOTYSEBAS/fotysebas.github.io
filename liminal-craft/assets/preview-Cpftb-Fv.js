@@ -166,6 +166,7 @@ import{i as e,l as t,n,o as r,v as i}from"./look-DlfrQGu4.js";import{t as a}from
           </p>
           <div class="choices" data-role="options"></div>
         </div>
+        <div class="machine-upgrades" data-role="upgrades"></div>
       </article>
     </template>
 
