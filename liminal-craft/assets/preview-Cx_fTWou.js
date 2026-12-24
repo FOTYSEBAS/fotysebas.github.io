@@ -1,4 +1,4 @@
-import{i as e,l as t,n,o as r,v as i}from"./look-CBk79zcl.js";import{t as a}from"./format-BxkU4sWh.js";var{game:o,texts:s,theme:c}=e,l=(e,t=``)=>Object.entries(e).flatMap(([e,n])=>typeof n==`object`&&n?l(n,`${t}${e}.`):[[`${t}${e}`,String(n??``)]]),u=e=>e.replace(/[&<"]/g,e=>`&#${e.charCodeAt(0)};`),d=()=>{let e=c.favicon?.file??`data:,`;return e.startsWith(`data:`)?e:encodeURI(`/src/art/${e}`)},f=new DOMParser().parseFromString((f=>{let p=t(c.palette),m=Object.entries(n(e,p,r)),h=new Date().toISOString().slice(0,10),g=new Map([...l({game:o,texts:s,theme:c}),[`favicon`,d()],[`style`,m.map(([e,t])=>`${e}: ${t}`).join(`; `)],[`themeColor`,p.colors.background],[`titleClass`,c.showTitle?`title`:`screen-reader`],[`version`,a(s.version??``,{version:o.version,date:h})]]),_=i(c.styles,r,!1);return f.replace(/%([\w.]+)%/g,(e,t)=>t===`styles`?_:u(g.get(t)??``))})(`<!doctype html>
+import{i as e,l as t,n,o as r,v as i}from"./look-Cn8R9LiK.js";import{t as a}from"./format-C-vn8OLe.js";var{game:o,texts:s,theme:c}=e,l=(e,t=``)=>Object.entries(e).flatMap(([e,n])=>typeof n==`object`&&n?l(n,`${t}${e}.`):[[`${t}${e}`,String(n??``)]]),u=e=>e.replace(/[&<"]/g,e=>`&#${e.charCodeAt(0)};`),d=()=>{let e=c.favicon?.file??`data:,`;return e.startsWith(`data:`)?e:encodeURI(`/src/art/${e}`)},f=new DOMParser().parseFromString((f=>{let p=t(c.palette),m=Object.entries(n(e,p,r)),h=new Date().toISOString().slice(0,10),g=new Map([...l({game:o,texts:s,theme:c}),[`favicon`,d()],[`style`,m.map(([e,t])=>`${e}: ${t}`).join(`; `)],[`themeColor`,p.colors.background],[`titleClass`,c.showTitle?`title`:`screen-reader`],[`version`,a(s.version??``,{version:o.version,date:h})]]),_=i(c.styles,r,!1);return f.replace(/%([\w.]+)%/g,(e,t)=>t===`styles`?_:u(g.get(t)??``))})(`<!doctype html>
 <html lang="%texts.language%" style="%style%" data-animations="%theme.animations%" data-buttons="%theme.buttons%" data-tint="%theme.photo.tint%">
   <head>
     <meta charset="UTF-8" />
@@ -63,6 +63,10 @@ import{i as e,l as t,n,o as r,v as i}from"./look-CBk79zcl.js";import{t as a}from
             <h2 id="upgrades-title">%texts.upgrades.title%</h2>
           </div>
           <div id="upgrades" class="stack"></div>
+          <div id="achievements" class="achievements" hidden>
+            <h3>%texts.achievements.title%</h3>
+            <div id="achievements-list" class="achievements-list"></div>
+          </div>
         </section>
       </main>
 
@@ -200,6 +204,17 @@ import{i as e,l as t,n,o as r,v as i}from"./look-CBk79zcl.js";import{t as a}from
           <span class="icon" role="img" data-role="currency"></span>
         </span>
       </button>
+    </template>
+
+    <template id="achievement-template">
+      <article class="achievement">
+        <span class="achievement-icon" data-role="icon" hidden></span>
+        <span class="achievement-text">
+          <strong data-role="name"></strong>
+          <span data-role="description"></span>
+        </span>
+        <span class="achievement-check" aria-hidden="true">✓</span>
+      </article>
     </template>
 
     <template id="effect-template">
