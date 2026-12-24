@@ -7,9 +7,9 @@
     <meta name="robots" content="noindex" />
     <title>Editor de Liminal Craft</title>
     <link rel="icon" href="./assets/CC9q58qb.svg" />
-    <script type="module" crossorigin src="./assets/editor-7401PurA.js"></script>
+    <script type="module" crossorigin src="./assets/editor-CV0XHf3m.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/preload-helper-CgSz_m6Q.js">
-    <link rel="stylesheet" crossorigin href="./assets/DI38xh18.css">
+    <link rel="stylesheet" crossorigin href="./assets/BwaGR7FD.css">
   </head>
   <body class="is-watching">
     <header class="bar">
@@ -27,6 +27,7 @@
         </button>
         <button id="view" class="view" type="button">Opciones</button>
         <button id="pieces" class="tool" type="button" aria-pressed="false">Piezas</button>
+        <button id="studio" class="tool" type="button">Estudio</button>
         <button id="fullscreen" type="button" hidden>Pantalla completa</button>
         <button id="publish" class="primary" type="button" disabled>Publicar</button>
       </div>
@@ -114,6 +115,51 @@
         <a id="publish-link" class="button primary" target="_blank" rel="noopener" hidden></a>
         <button id="publish-send" class="primary" type="button">Publicar en tu web</button>
       </div>
+    </dialog>
+
+    <dialog id="studio-dialog" aria-labelledby="studio-title">
+      <div class="studio-head">
+        <h2 id="studio-title">Estudio de iconos SVG</h2>
+        <button id="studio-close" class="tool" type="button" aria-label="Cerrar">✕</button>
+      </div>
+      <p class="hint">
+        Dibuja un icono y guárdalo en src/art; después elígelo como imagen desde la galería con
+        miniaturas.
+      </p>
+      <div class="studio-bar" role="toolbar" aria-label="Herramientas del estudio">
+        <button type="button" data-tool="rect" aria-pressed="true">Cuadro</button>
+        <button type="button" data-tool="ellipse">Círculo</button>
+        <button type="button" data-tool="line">Línea</button>
+        <button type="button" data-tool="pen">Lápiz</button>
+        <label class="studio-swatch">
+          Relleno
+          <input id="studio-fill" type="color" value="#5b8cff" />
+        </label>
+        <label class="studio-swatch">
+          Trazo
+          <input id="studio-stroke" type="color" value="#ffffff" />
+        </label>
+        <label class="studio-swatch">
+          Grosor
+          <input id="studio-width" type="range" min="0" max="8" step="0.5" value="2" />
+        </label>
+        <button id="studio-undo" type="button">Deshacer</button>
+        <button id="studio-clear" type="button">Borrar todo</button>
+      </div>
+      <svg id="studio-canvas" viewBox="0 0 64 64" aria-label="Lienzo del icono"></svg>
+      <div class="studio-save">
+        <input
+          id="studio-name"
+          type="text"
+          placeholder="nombre-del-icono"
+          aria-label="Nombre del icono"
+          autocomplete="off"
+        />
+        <button id="studio-send" class="primary" type="button">Guardar en src/art</button>
+      </div>
+      <p id="studio-note" class="note" role="status"></p>
+      <h3>Iconos SVG en src/art</h3>
+      <ul id="studio-list" class="studio-list"></ul>
     </dialog>
 
     <template id="publish-template">
