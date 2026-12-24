@@ -1,8 +1,11 @@
-import{a as e,n as t,r as n,s as r,u as i}from"./look-BBJE3I3w.js";import{t as a}from"./format-jKzeEjYx.js";var{game:o,texts:s,theme:c}=e,l=(e,t=``)=>Object.entries(e).flatMap(([e,n])=>typeof n==`object`&&n?l(n,`${t}${e}.`):[[`${t}${e}`,String(n??``)]]),u=e=>e.replace(/[&<"]/g,e=>`&#${e.charCodeAt(0)};`),d=()=>{let e=c.favicon?.file??`data:,`;return e.startsWith(`data:`)?e:encodeURI(`/src/art/${e}`)},f=new DOMParser().parseFromString((f=>{let p=i(c.palette),m=Object.entries(t(e,p,r)),h=new Date().toISOString().slice(0,10),g=new Map([...l({game:o,texts:s,theme:c}),[`favicon`,d()],[`style`,m.map(([e,t])=>`${e}: ${t}`).join(`; `)],[`themeColor`,p.colors.background],[`titleClass`,c.showTitle?`title`:`screen-reader`],[`version`,a(s.version??``,{version:o.version,date:h})]]),_=n(c.styles,r,!1);return f.replace(/%([\w.]+)%/g,(e,t)=>t===`styles`?_:u(g.get(t)??``))})(`<!doctype html>
+import{i as e,l as t,n,o as r,v as i}from"./look-BgoioSeo.js";import{t as a}from"./format-D8sfPv1c.js";var{game:o,texts:s,theme:c}=e,l=(e,t=``)=>Object.entries(e).flatMap(([e,n])=>typeof n==`object`&&n?l(n,`${t}${e}.`):[[`${t}${e}`,String(n??``)]]),u=e=>e.replace(/[&<"]/g,e=>`&#${e.charCodeAt(0)};`),d=()=>{let e=c.favicon?.file??`data:,`;return e.startsWith(`data:`)?e:encodeURI(`/src/art/${e}`)},f=new DOMParser().parseFromString((f=>{let p=t(c.palette),m=Object.entries(n(e,p,r)),h=new Date().toISOString().slice(0,10),g=new Map([...l({game:o,texts:s,theme:c}),[`favicon`,d()],[`style`,m.map(([e,t])=>`${e}: ${t}`).join(`; `)],[`themeColor`,p.colors.background],[`titleClass`,c.showTitle?`title`:`screen-reader`],[`version`,a(s.version??``,{version:o.version,date:h})]]),_=i(c.styles,r,!1);return f.replace(/%([\w.]+)%/g,(e,t)=>t===`styles`?_:u(g.get(t)??``))})(`<!doctype html>
 <html lang="%texts.language%" style="%style%" data-animations="%theme.animations%" data-buttons="%theme.buttons%" data-tint="%theme.photo.tint%">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="theme-color" content="%themeColor%" />
     <meta name="description" content="%texts.description%" />
     <title>%game.title%</title>
@@ -67,6 +70,7 @@ import{a as e,n as t,r as n,s as r,u as i}from"./look-BBJE3I3w.js";import{t as a
         <button id="reset" type="button" data-entry="reset">%texts.reset.open%</button>
         <button id="palette" type="button" data-entry="palette"></button>
         <button id="sound" type="button" data-entry="sound"></button>
+        <button id="fullscreen" type="button" data-entry="fullscreen" hidden>%texts.fullscreen%</button>
         <a id="customize" href="%game.editor%" target="_blank" rel="noopener" data-entry="customize">%texts.customize%</a>
         <nav id="links" class="links" data-entry="links"></nav>
         <p data-entry="credits">%texts.credits%</p>

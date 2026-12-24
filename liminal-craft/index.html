@@ -3,14 +3,17 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="theme-color" content="#050504" />
     <meta name="description" content="Juego incremental de expediciones y comercio en los Backrooms." />
     <title>Liminal Craft</title>
     <link rel="icon" href="./assets/CC9q58qb.svg" />
-    <style id="styles">.level[data-entry=level0] .art{width:441px!important;max-width:100%!important;height:272px!important}.level[data-entry=level0] [data-role=sector]{display:none!important}</style>
-    <script type="module" crossorigin src="./assets/index-CyTPlbAK.js"></script>
+    <style id="styles">.level[data-entry=level0] .art{width:441px!important;max-width:100%!important;height:272px!important}@media (width<=47.49em),(height<=30em){.level[data-entry=level0] .art{height:auto!important;min-height:min(272px, var(--art))!important;aspect-ratio:441/272!important}}.level[data-entry=level0] [data-role=sector]{display:none!important}</style>
+    <script type="module" crossorigin src="./assets/index-C9yFEnbK.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/preload-helper-CgSz_m6Q.js">
-    <link rel="stylesheet" crossorigin href="./assets/Ci9o_0lQ.css">
+    <link rel="stylesheet" crossorigin href="./assets/Aps2net-.css">
   </head>
   <body>
     <div id="wallpaper" class="wallpaper"></div>
@@ -68,10 +71,11 @@
         <button id="reset" type="button" data-entry="reset">Reiniciar partida</button>
         <button id="palette" type="button" data-entry="palette"></button>
         <button id="sound" type="button" data-entry="sound"></button>
+        <button id="fullscreen" type="button" data-entry="fullscreen" hidden>Pantalla completa</button>
         <a id="customize" href="https://liminal-craft-editor.vercel.app" target="_blank" rel="noopener" data-entry="customize">Personalizar</a>
         <nav id="links" class="links" data-entry="links"></nav>
         <p data-entry="credits"></p>
-        <p data-entry="version">v0.9.0</p>
+        <p data-entry="version">v0.10.0</p>
       </footer>
     </div>
 
