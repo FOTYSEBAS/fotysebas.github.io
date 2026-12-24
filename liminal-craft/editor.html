@@ -6,10 +6,10 @@
     <meta name="theme-color" content="#101010" />
     <meta name="robots" content="noindex" />
     <title>Editor de Liminal Craft</title>
-    <link rel="icon" href="./assets/CC9q58qb.svg" />
-    <script type="module" crossorigin src="./assets/editor-Ba3WqYat.js"></script>
+    <link rel="icon" href="./assets/DW2Spg3O.svg" />
+    <script type="module" crossorigin src="./assets/editor-C1nnq-sC.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/preload-helper-CgSz_m6Q.js">
-    <link rel="stylesheet" crossorigin href="./assets/BwaGR7FD.css">
+    <link rel="stylesheet" crossorigin href="./assets/CbAWD25e.css">
   </head>
   <body class="is-watching">
     <header class="bar">
@@ -27,7 +27,7 @@
         </button>
         <button id="view" class="view" type="button">Opciones</button>
         <button id="pieces" class="tool" type="button" aria-pressed="false">Piezas</button>
-        <button id="studio" class="tool" type="button">Estudio</button>
+        <button id="studio" class="tool" type="button" aria-pressed="false">Crear icono</button>
         <button id="fullscreen" type="button" hidden>Pantalla completa</button>
         <button id="publish" class="primary" type="button" disabled>Publicar</button>
       </div>
@@ -117,50 +117,107 @@
       </div>
     </dialog>
 
-    <dialog id="studio-dialog" aria-labelledby="studio-title">
-      <div class="studio-head">
-        <h2 id="studio-title">Estudio de iconos SVG</h2>
+    <section id="studio-view" class="studio-view" hidden aria-labelledby="studio-title">
+      <header class="studio-top">
+        <div class="studio-intro">
+          <h2 id="studio-title">Crea tus iconos</h2>
+          <p class="hint">
+            1. Elige una forma y dibuja en el lienzo. 2. Ponle nombre abajo. 3. Guarda en src/art.
+            El icono quedará en la galería de imágenes de cualquier campo.
+          </p>
+        </div>
         <button id="studio-close" class="tool" type="button" aria-label="Cerrar">✕</button>
+      </header>
+      <div class="studio-body">
+        <aside class="studio-tools" aria-label="Herramientas">
+          <div class="studio-group" role="toolbar" aria-label="Formas">
+            <button type="button" data-tool="rect" aria-pressed="true">Cuadro</button>
+            <button type="button" data-tool="ellipse">Círculo</button>
+            <button type="button" data-tool="triangle">Triángulo</button>
+            <button type="button" data-tool="star">Estrella</button>
+            <button type="button" data-tool="line">Línea</button>
+            <button type="button" data-tool="pen">Lápiz</button>
+            <button type="button" data-tool="text">Letra</button>
+            <button type="button" data-tool="eraser">Borrador</button>
+          </div>
+          <div class="studio-group" aria-label="Apariencia">
+            <label class="studio-swatch">
+              Relleno
+              <input id="studio-fill" type="color" value="#5b8cff" />
+            </label>
+            <button id="studio-nofill" type="button" aria-pressed="false">Sin relleno</button>
+            <label class="studio-swatch">
+              Trazo
+              <input id="studio-stroke" type="color" value="#ffffff" />
+            </label>
+            <label class="studio-swatch">
+              Grosor
+              <input id="studio-width" type="range" min="0" max="8" step="0.5" value="2" />
+            </label>
+            <label class="studio-swatch">
+              Opacidad
+              <input id="studio-opacity" type="range" min="10" max="100" step="5" value="100" />
+            </label>
+          </div>
+          <div class="studio-group" id="studio-text-tools" aria-label="Letra" hidden>
+            <label class="studio-swatch">
+              Letra
+              <input id="studio-label" type="text" value="A" maxlength="12" autocomplete="off" />
+            </label>
+            <label class="studio-swatch">
+              Tamaño
+              <input id="studio-fontsize" type="number" min="4" max="48" value="16" />
+            </label>
+          </div>
+          <div class="studio-group" aria-label="Lienzo">
+            <button id="studio-grid" type="button" aria-pressed="true">Rejilla</button>
+            <button id="studio-snap" type="button" aria-pressed="false">Ajuste 8 px</button>
+            <button id="studio-bg" type="button" aria-pressed="false">Fondo</button>
+            <label class="studio-swatch" id="studio-bg-swatch" hidden>
+              Color
+              <input id="studio-bgcolor" type="color" value="#101010" />
+            </label>
+          </div>
+          <div class="studio-group" aria-label="Edición">
+            <button id="studio-undo" type="button" disabled>Deshacer</button>
+            <button id="studio-redo" type="button" disabled>Rehacer</button>
+            <button id="studio-clear" type="button">Borrar todo</button>
+          </div>
+        </aside>
+        <main class="studio-stage">
+          <svg id="studio-canvas" viewBox="0 0 64 64" aria-label="Lienzo del icono"></svg>
+        </main>
+        <aside class="studio-side" aria-label="Guardar y ordenar">
+          <div class="studio-save">
+            <input
+              id="studio-name"
+              type="text"
+              placeholder="nombre-del-icono"
+              aria-label="Nombre del icono"
+              autocomplete="off"
+            />
+            <button id="studio-send" class="primary" type="button">Guardar en src/art</button>
+          </div>
+          <p id="studio-note" class="note" role="status"></p>
+          <div class="studio-preview" aria-label="Vista previa del icono">
+            <span class="studio-preview-label">Así se verá</span>
+            <div class="studio-preview-row">
+              <img id="preview-64" alt="" width="64" height="64" />
+              <img id="preview-32" alt="" width="32" height="32" />
+              <img id="preview-16" alt="" width="16" height="16" />
+            </div>
+          </div>
+          <div class="studio-layers">
+            <h3>Capas</h3>
+            <ul id="studio-layers-list" class="studio-list"></ul>
+          </div>
+          <div class="studio-saved">
+            <h3>Tus SVG en src/art</h3>
+            <ul id="studio-list" class="studio-list"></ul>
+          </div>
+        </aside>
       </div>
-      <p class="hint">
-        Dibuja un icono y guárdalo en src/art; después elígelo como imagen desde la galería con
-        miniaturas.
-      </p>
-      <div class="studio-bar" role="toolbar" aria-label="Herramientas del estudio">
-        <button type="button" data-tool="rect" aria-pressed="true">Cuadro</button>
-        <button type="button" data-tool="ellipse">Círculo</button>
-        <button type="button" data-tool="line">Línea</button>
-        <button type="button" data-tool="pen">Lápiz</button>
-        <label class="studio-swatch">
-          Relleno
-          <input id="studio-fill" type="color" value="#5b8cff" />
-        </label>
-        <label class="studio-swatch">
-          Trazo
-          <input id="studio-stroke" type="color" value="#ffffff" />
-        </label>
-        <label class="studio-swatch">
-          Grosor
-          <input id="studio-width" type="range" min="0" max="8" step="0.5" value="2" />
-        </label>
-        <button id="studio-undo" type="button">Deshacer</button>
-        <button id="studio-clear" type="button">Borrar todo</button>
-      </div>
-      <svg id="studio-canvas" viewBox="0 0 64 64" aria-label="Lienzo del icono"></svg>
-      <div class="studio-save">
-        <input
-          id="studio-name"
-          type="text"
-          placeholder="nombre-del-icono"
-          aria-label="Nombre del icono"
-          autocomplete="off"
-        />
-        <button id="studio-send" class="primary" type="button">Guardar en src/art</button>
-      </div>
-      <p id="studio-note" class="note" role="status"></p>
-      <h3>Iconos SVG en src/art</h3>
-      <ul id="studio-list" class="studio-list"></ul>
-    </dialog>
+    </section>
 
     <template id="publish-template">
       <li>
