@@ -7,9 +7,9 @@
     <meta name="robots" content="noindex" />
     <title>Editor de Liminal Craft</title>
     <link rel="icon" href="./assets/AMsr-af5.svg" />
-    <script type="module" crossorigin src="./assets/editor-C9VKJO79.js"></script>
+    <script type="module" crossorigin src="./assets/editor-B1sybHdH.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/preload-helper-CgSz_m6Q.js">
-    <link rel="stylesheet" crossorigin href="./assets/CbAWD25e.css">
+    <link rel="stylesheet" crossorigin href="./assets/C5C2EJR8.css">
   </head>
   <body class="is-watching">
     <header class="bar">
@@ -132,12 +132,16 @@
         <aside class="studio-tools" aria-label="Herramientas">
           <div class="studio-group" role="toolbar" aria-label="Formas">
             <button type="button" data-tool="rect" aria-pressed="true">Cuadro</button>
+            <button type="button" data-tool="rounded">Redondeado</button>
             <button type="button" data-tool="ellipse">Círculo</button>
             <button type="button" data-tool="triangle">Triángulo</button>
+            <button type="button" data-tool="diamond">Rombo</button>
             <button type="button" data-tool="star">Estrella</button>
+            <button type="button" data-tool="arrow">Flecha</button>
             <button type="button" data-tool="line">Línea</button>
             <button type="button" data-tool="pen">Lápiz</button>
             <button type="button" data-tool="text">Letra</button>
+            <button type="button" data-tool="move">Mover</button>
             <button type="button" data-tool="eraser">Borrador</button>
           </div>
           <div class="studio-group" aria-label="Apariencia">
@@ -168,6 +172,15 @@
               Tamaño
               <input id="studio-fontsize" type="number" min="4" max="48" value="16" />
             </label>
+            <label class="studio-swatch">
+              Estilo
+              <select id="studio-font">
+                <option value="sans-serif">Simple</option>
+                <option value="serif">Serif</option>
+                <option value="monospace">Monoespaciada</option>
+                <option value="cursive">Manuscrita</option>
+              </select>
+            </label>
           </div>
           <div class="studio-group" aria-label="Lienzo">
             <button id="studio-grid" type="button" aria-pressed="true">Rejilla</button>
@@ -177,6 +190,11 @@
               Color
               <input id="studio-bgcolor" type="color" value="#101010" />
             </label>
+            <div class="studio-zoom" aria-label="Zoom">
+              <button id="studio-zoom-out" type="button" aria-label="Alejar">−</button>
+              <button id="studio-zoom-level" type="button" title="Volver al 100%">100%</button>
+              <button id="studio-zoom-in" type="button" aria-label="Acercar">＋</button>
+            </div>
           </div>
           <div class="studio-group" aria-label="Edición">
             <button id="studio-undo" type="button" disabled>Deshacer</button>
